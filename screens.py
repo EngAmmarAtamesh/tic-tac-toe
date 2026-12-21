@@ -1,4 +1,3 @@
-"""screens.py - العضو 1: شاشات الواجهة (Menu, Game, Result, Statistics, Settings)."""
 import tkinter as tk
 from tkinter import messagebox
 
@@ -6,7 +5,7 @@ from ai import DIFFICULTIES
 from game import InvalidMoveError
 from statistics import RESULTS
 
-# ---------- الألوان والخطوط ----------
+
 COLOR_BLUE = "#4584b6"
 COLOR_YELLOW = "#ffde57"
 COLOR_GRAY = "#343434"
@@ -16,8 +15,8 @@ COLOR_GREEN = "#6ac28a"
 COLOR_WHITE = "white"
 FONT = "Consolas"
 
-COMPUTER_DELAY_MS = 500     # تأخير بسيط عشان حركة الكمبيوتر تبان طبيعية
-RESULT_DELAY_MS = 1300      # وقت عرض الخانات الفايزة قبل شاشة النتيجة
+COMPUTER_DELAY_MS = 500   
+RESULT_DELAY_MS = 1300      
 
 
 def make_button(parent, text, command, size=18, width=16, bg=COLOR_GRAY, fg=COLOR_WHITE):
@@ -32,7 +31,7 @@ def make_label(parent, text="", size=16, fg=COLOR_WHITE, bold=False):
 
 
 class ChoiceBar(tk.Frame):
-    """صف أزرار اختيار واحد منهم (Radio buttons بشكل أزرار)."""
+    
 
     def __init__(self, parent, options, variable):
         super().__init__(parent, bg=COLOR_GRAY)
@@ -50,7 +49,7 @@ class BaseScreen(tk.Frame):
         self.app = app
 
     def on_show(self):
-        """بتتنادى كل مرة الشاشة بتظهر."""
+       pass
 
 
 # =====================================================

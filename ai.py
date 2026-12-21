@@ -1,8 +1,3 @@
-"""ai.py - العضو 4: مستويات ذكاء الكمبيوتر.
-
-كل مستوى كلاس بيرث من AI وعنده دالة choose_move(board, my_symbol, opp_symbol)
-بترجع رقم الخانة (0-8).
-"""
 import random
 from abc import ABC, abstractmethod
 
@@ -12,11 +7,10 @@ class AI(ABC):
 
     @abstractmethod
     def choose_move(self, board, my_symbol, opp_symbol):
-        """ترجع رقم الخانة اللي الكمبيوتر هيلعب فيها."""
+        pass
 
 
 class EasyAI(AI):
-    """سهل: حركة عشوائية."""
     name = "Easy"
 
     def choose_move(self, board, my_symbol, opp_symbol):
@@ -24,7 +18,6 @@ class EasyAI(AI):
 
 
 class MediumAI(AI):
-    """متوسط: يكسب لو يقدر، يمنع خسارته، وإلا يلعب عشوائي."""
     name = "Medium"
 
     @staticmethod
@@ -48,7 +41,6 @@ class MediumAI(AI):
 
 
 class HardAI(AI):
-    """صعب: Minimax مع Alpha-Beta Pruning. مبيخسرش أبداً."""
     name = "Hard"
 
     def choose_move(self, board, my_symbol, opp_symbol):
@@ -64,14 +56,14 @@ class HardAI(AI):
                 best_score, best_moves = score, [pos]
             elif score == best_score:
                 best_moves.append(pos)
-        return random.choice(best_moves)   # عشان اللعب ميبقاش ممل ومتكرر
+        return random.choice(best_moves)   
 
     def _minimax(self, board, is_maximizing, me, opp, depth, alpha, beta):
         winner = board.get_winner()
         if winner == me:
-            return 10 - depth          # الفوز الأسرع أحسن
+            return 10 - depth          
         if winner == opp:
-            return depth - 10          # الخسارة الأبطأ أحسن
+            return depth - 10         
         if board.is_full():
             return 0
 
@@ -96,7 +88,6 @@ DIFFICULTIES = {"Easy": EasyAI, "Medium": MediumAI, "Hard": HardAI}
 
 
 def create_ai(difficulty):
-    """Factory: تعمل AI من اسم المستوى."""
     if difficulty not in DIFFICULTIES:
         raise ValueError(f"Unknown difficulty: {difficulty}")
     return DIFFICULTIES[difficulty]()

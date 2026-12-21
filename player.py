@@ -1,4 +1,3 @@
-"""player.py - العضو 3: كلاسات اللاعبين (Player / HumanPlayer / ComputerPlayer)."""
 from abc import ABC, abstractmethod
 
 
@@ -14,14 +13,14 @@ class Player(ABC):
 
     @abstractmethod
     def get_move(self, board, opponent_symbol):
-        """ترجع رقم الخانة، أو None لو الحركة جاية من برّه (الـ GUI)."""
+        pass
 
     def __repr__(self):
         return f"{self.__class__.__name__}(name={self.name!r}, symbol={self.symbol!r})"
 
 
 class HumanPlayer(Player):
-    """اللاعب البشري: حركته بتيجي من ضغطة الزرار في الـ GUI."""
+    pass
 
     @property
     def is_human(self):
@@ -32,7 +31,7 @@ class HumanPlayer(Player):
 
 
 class ComputerPlayer(Player):
-    """لاعب الكمبيوتر: بيسأل الـ AI عن الحركة."""
+    pass
 
     def __init__(self, name, symbol, ai):
         super().__init__(name, symbol)

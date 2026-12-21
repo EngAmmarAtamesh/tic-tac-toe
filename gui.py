@@ -1,4 +1,3 @@
-"""gui.py - العضو 1: النافذة الرئيسية (App) وربط الواجهة بالمنطق."""
 import tkinter as tk
 from datetime import datetime
 
@@ -18,7 +17,7 @@ class App(tk.Tk):
         self.resizable(False, False)
         self.configure(background=COLOR_GRAY)
 
-        # بيانات اللعبة (العضو 5)
+        
         self.storage = storage or Storage()
         self.settings = Settings(self.storage)
         self.scoreboard = Scoreboard(self.storage)
@@ -50,7 +49,7 @@ class App(tk.Tk):
         screen.tkraise()
 
     def new_game(self):
-        """بتبدأ جولة جديدة بالإعدادات الحالية."""
+        
         s = self.settings
         human = HumanPlayer(s.player_name, s.player_symbol)
         computer_symbol = "O" if human.symbol == "X" else "X"
@@ -60,7 +59,7 @@ class App(tk.Tk):
         self.screens["game"].tkraise()
 
     def record_result(self):
-        """بتسجل نتيجة الجولة في الـ Scoreboard والـ History وترجع النتيجة."""
+        
         outcome = self.game.result_for_human()
         self.last_outcome = outcome
         self.scoreboard.record(self.settings.difficulty, outcome)

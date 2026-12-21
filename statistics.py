@@ -1,8 +1,3 @@
-"""statistics.py - العضو 5: لوحة النتايج (Scoreboard) وسجل الألعاب (GameHistory).
-
-ملحوظة: الاسم statistics.py بيتطابق مع مكتبة بايثون الجاهزة، بس مفيش مشكلة
-طالما بتشغلوا المشروع من فولدره (الملف المحلي له الأولوية).
-"""
 from ai import DIFFICULTIES
 
 RESULTS = ("win", "loss", "draw")
@@ -61,7 +56,7 @@ class GameHistory:
         self.storage.set_section("history", self.records)
 
     def recent(self, count=10):
-        return list(reversed(self.records[-count:]))   # الأحدث الأول
+        return list(reversed(self.records[-count:]))   
 
     def clear(self):
         self.records = []

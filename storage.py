@@ -1,4 +1,3 @@
-"""storage.py - العضو 5: حفظ وقراءة JSON + كلاس الإعدادات (Settings)."""
 import json
 import os
 
@@ -8,7 +7,7 @@ DEFAULT_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", 
 
 
 class Storage:
-    """بتحفظ كل بيانات اللعبة في ملف JSON واحد مقسّم لأقسام (sections)."""
+    
 
     def __init__(self, path=None):
         self.path = path or DEFAULT_PATH
@@ -19,7 +18,7 @@ class Storage:
                 data = json.load(f)
             return data if isinstance(data, dict) else {}
         except (FileNotFoundError, json.JSONDecodeError, OSError):
-            return {}   # ملف مفقود أو بايظ: نبدأ من الصفر
+            return {}   
 
     def save(self, data):
         folder = os.path.dirname(self.path)
